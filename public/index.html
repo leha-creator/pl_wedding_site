@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Павел и Елизавета — приглашение</title>
+  <title>Павел и Елизавета — приглашение на свадьбу</title>
+  <meta
+    name="description"
+    content="Свадебное приглашение Павла и Елизаветы. 24 августа, геокупол «Luxury forest». Тайминг дня, локация и анкета гостя."
+  />
+  <meta name="theme-color" content="#2f3a2f" />
+
   <!-- Предзагрузка display-шрифта (кириллица) — он в первом экране (обложка). -->
   <link
     rel="preload"
@@ -15,10 +21,344 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <main class="placeholder">
-    <h1>Павел и Елизавета</h1>
-    <p>Приглашение в разработке.</p>
+  <!-- Монограмма-якорь к началу -->
+  <a class="brand-mark" href="#cover" aria-label="Павел и Елизавета — в начало">
+    П<span class="brand-mark__amp">&amp;</span>Е
+  </a>
+
+  <main>
+    <!-- =====================================================================
+         1. ОБЛОЖКА — фон photo_1, имена, стих
+         ===================================================================== -->
+    <section id="cover" class="section section--cover section--darker" aria-labelledby="cover-title">
+      <picture class="cover__media">
+        <source
+          type="image/webp"
+          srcset="/images/photo-1-480.webp 480w, /images/photo-1-768.webp 768w, /images/photo-1-1280.webp 1280w"
+          sizes="100vw"
+        />
+        <img
+          class="cover__img"
+          src="/images/photo-1-1280.jpg"
+          srcset="/images/photo-1-480.jpg 480w, /images/photo-1-768.jpg 768w, /images/photo-1-1280.jpg 1280w"
+          sizes="100vw"
+          alt="Павел и Елизавета на фоне зелени"
+          fetchpriority="high"
+          width="1280"
+          height="1920"
+        />
+      </picture>
+
+      <div class="cover__inner container col-center">
+        <p class="eyebrow cover__eyebrow" data-reveal>Save the date · 24.08</p>
+        <h1 id="cover-title" class="cover__title" data-reveal>
+          Павел<span class="cover__amp">&amp;</span>Елизавета
+        </h1>
+        <p class="cover__verse" data-reveal>
+          «…Будем любить друг друга, потому что любовь от&nbsp;Бога…»
+          <span class="cover__verse-ref">1&nbsp;Ин&nbsp;4:7</span>
+        </p>
+      </div>
+
+      <a class="cover__scroll" href="#invitation" aria-label="Листать вниз">
+        <span class="cover__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         2. ПРИГЛАШЕНИЕ
+         ===================================================================== -->
+    <section id="invitation" class="section section--light" aria-labelledby="invitation-title">
+      <div class="container container--narrow col-center stack">
+        <p class="eyebrow" data-reveal>Wedding invitation</p>
+        <h2 id="invitation-title" data-reveal>Дорогие родные<br />и близкие!</h2>
+        <p class="lead" data-reveal>
+          В нашей жизни скоро состоится важное и радостное событие&nbsp;— наша свадьба.
+        </p>
+        <p data-reveal>
+          Мы будем счастливы, если вы проведёте вместе с нами этот особенный день
+          и разделите нашу радость.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. ДАТА — «Мы ждём вас» + календарь августа (24 выделено)
+         ===================================================================== -->
+    <section id="date" class="section section--dark" aria-labelledby="date-title">
+      <div class="container col-center stack">
+        <p class="eyebrow" data-reveal>Save the date</p>
+        <h2 id="date-title" data-reveal>Мы ждём вас</h2>
+
+        <figure class="calendar" data-reveal aria-label="Календарь: 24 августа 2025 года">
+          <figcaption class="calendar__month">Август 2025</figcaption>
+          <table class="calendar__table">
+            <thead>
+              <tr>
+                <th scope="col" abbr="Понедельник">Пн</th>
+                <th scope="col" abbr="Вторник">Вт</th>
+                <th scope="col" abbr="Среда">Ср</th>
+                <th scope="col" abbr="Четверг">Чт</th>
+                <th scope="col" abbr="Пятница">Пт</th>
+                <th scope="col" abbr="Суббота">Сб</th>
+                <th scope="col" abbr="Воскресенье">Вс</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td>1</td><td>2</td><td>3</td>
+              </tr>
+              <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+              <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+              <tr>
+                <td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td>
+                <td>
+                  <span class="calendar__day-marked" aria-current="date">
+                    24<span class="calendar__heart" aria-hidden="true">♥</span>
+                  </span>
+                </td>
+              </tr>
+              <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ЛОКАЦИЯ — фото купола + карта/адрес
+         ===================================================================== -->
+    <section id="location" class="section section--cream" aria-labelledby="location-title">
+      <div class="container container--wide location__grid">
+        <picture class="location__media" data-reveal>
+          <source
+            type="image/webp"
+            srcset="/images/photo-place-480.webp 480w, /images/photo-place-768.webp 768w, /images/photo-place-1280.webp 1280w"
+            sizes="(min-width: 56rem) 50vw, 100vw"
+          />
+          <img
+            src="/images/photo-place-1280.jpg"
+            srcset="/images/photo-place-480.jpg 480w, /images/photo-place-768.jpg 768w, /images/photo-place-1280.jpg 1280w"
+            sizes="(min-width: 56rem) 50vw, 100vw"
+            alt="Геокупол «Luxury forest» среди леса"
+            loading="lazy"
+            width="1280"
+            height="853"
+          />
+        </picture>
+
+        <div class="location__info stack" data-reveal>
+          <p class="eyebrow">Локация</p>
+          <h2 id="location-title">Геокупол<br />«Luxury&nbsp;forest»</h2>
+          <p class="location__address">
+            Место проведения торжества.<br />
+            Адрес уточняется и будет добавлен здесь.
+          </p>
+          <a class="btn btn--outline" href="#" rel="noopener" data-map-link>
+            Открыть на карте
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ТАЙМИНГ — расписание дня
+         ===================================================================== -->
+    <section id="timing" class="section section--dark" aria-labelledby="timing-title">
+      <div class="container container--narrow col-center stack">
+        <p class="eyebrow" data-reveal>Wedding program</p>
+        <h2 id="timing-title" data-reveal>Тайминг дня</h2>
+
+        <ol class="timeline" data-reveal>
+          <li class="timeline__item">
+            <span class="timeline__time">13:00</span>
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <span class="timeline__label">Сбор гостей</span>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">13:30</span>
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <span class="timeline__label">Венчание</span>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">16:00</span>
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <span class="timeline__label">Банкет</span>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__time">22:00</span>
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <span class="timeline__label">Завершение вечера</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Фото-разделитель перед блоком «Контакты» (photo_2) -->
+    <div class="photo-divider" role="img" aria-label="Павел и Елизавета">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/photo-2-480.webp 480w, /images/photo-2-768.webp 768w, /images/photo-2-1280.webp 1280w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/photo-2-1280.jpg"
+          srcset="/images/photo-2-480.jpg 480w, /images/photo-2-768.jpg 768w, /images/photo-2-1280.jpg 1280w"
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          width="1280"
+          height="853"
+        />
+      </picture>
+    </div>
+
+    <!-- =====================================================================
+         6. КОНТАКТЫ — ведущий Даниил
+         ===================================================================== -->
+    <section id="contacts" class="section section--light" aria-labelledby="contacts-title">
+      <div class="container container--narrow col-center stack">
+        <p class="eyebrow" data-reveal>Контакты</p>
+        <h2 id="contacts-title" data-reveal>Поздравления</h2>
+        <p class="lead" data-reveal>
+          Если вы хотите поздравить нас на торжестве&nbsp;— чему мы будем очень рады,&nbsp;—
+          свяжитесь с нашим ведущим, чтобы он включил вас в программу.
+        </p>
+        <div class="contact-card" data-reveal>
+          <p class="contact-card__name">Даниил</p>
+          <a class="contact-card__line" href="tel:+79998329370">+7&nbsp;(999)&nbsp;832-93-70</a>
+          <a
+            class="contact-card__line"
+            href="https://t.me/daniil_durynin"
+            target="_blank"
+            rel="noopener"
+          >@daniil_durynin</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фото-разделитель перед блоком «Детали» (photo_3) -->
+    <div class="photo-divider" role="img" aria-label="Павел и Елизавета">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/photo-3-480.webp 480w, /images/photo-3-768.webp 768w, /images/photo-3-1280.webp 1280w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/photo-3-1280.jpg"
+          srcset="/images/photo-3-480.jpg 480w, /images/photo-3-768.jpg 768w, /images/photo-3-1280.jpg 1280w"
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          width="1280"
+          height="1920"
+        />
+      </picture>
+    </div>
+
+    <!-- =====================================================================
+         7. ДЕТАЛИ — Telegram-группа
+         ===================================================================== -->
+    <section id="details" class="section section--cream" aria-labelledby="details-title">
+      <div class="container container--narrow col-center stack">
+        <p class="eyebrow" data-reveal>Детали</p>
+        <h2 id="details-title" data-reveal>Общие фото и видео</h2>
+        <p class="lead" data-reveal>
+          Чтобы сохранить приятные моменты с нашего праздника, мы создали группу,
+          куда позже можно будет отправить фото и видео, а также для дополнительной
+          информации.
+        </p>
+        <a
+          class="btn btn--solid"
+          href="https://t.me/+a0e6G9FwIe1kODNi"
+          target="_blank"
+          rel="noopener"
+          data-reveal
+        >Вступить в Telegram-группу</a>
+      </div>
+    </section>
+
+    <!-- Фото-разделитель перед блоком «Анкета» (photo_4) -->
+    <div class="photo-divider" role="img" aria-label="Павел и Елизавета">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/photo-4-480.webp 480w, /images/photo-4-768.webp 768w, /images/photo-4-1280.webp 1280w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/photo-4-1280.jpg"
+          srcset="/images/photo-4-480.jpg 480w, /images/photo-4-768.jpg 768w, /images/photo-4-1280.jpg 1280w"
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          width="1280"
+          height="1920"
+        />
+      </picture>
+    </div>
+
+    <!-- =====================================================================
+         8. АНКЕТА ГОСТЯ — приглашение к RSVP (модалка открывается позже, без логики)
+         ===================================================================== -->
+    <section id="rsvp" class="section section--darker" aria-labelledby="rsvp-title">
+      <div class="container container--narrow col-center stack">
+        <p class="eyebrow" data-reveal>Анкета гостя</p>
+        <h2 id="rsvp-title" data-reveal>Подтвердите присутствие</h2>
+        <p class="lead" data-reveal>
+          Пожалуйста, подтвердите своё присутствие до
+          <span class="accent rsvp__deadline">24.07.2025</span>.
+          Просьба указать всех гостей, включая детей.
+        </p>
+        <button class="btn btn--solid" type="button" data-open-rsvp data-reveal>
+          Заполнить анкету
+        </button>
+      </div>
+    </section>
   </main>
-  <script src="/js/main.js"></script>
+
+  <footer class="site-footer">
+    <p class="site-footer__mark">П<span>&amp;</span>Е</p>
+    <p class="site-footer__date">24 августа 2025</p>
+  </footer>
+
+  <!-- =======================================================================
+       Модальное окно анкеты — каркас без логики (поведение в следующей вехе).
+       ======================================================================= -->
+  <dialog id="rsvp-modal" class="modal" aria-labelledby="rsvp-modal-title">
+    <form method="dialog" class="modal__inner" data-rsvp-form>
+      <button class="modal__close" type="submit" value="close" aria-label="Закрыть">×</button>
+      <h2 id="rsvp-modal-title" class="modal__title">Анкета гостя</h2>
+      <p class="modal__hint">Укажите фамилию и имя каждого гостя, включая детей.</p>
+
+      <div class="modal__guests" data-guest-list>
+        <fieldset class="guest-row">
+          <legend class="visually-hidden">Гость 1</legend>
+          <label class="field">
+            <span class="field__label">Фамилия и имя</span>
+            <input class="field__input" type="text" name="guest" autocomplete="off" disabled />
+          </label>
+        </fieldset>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--outline" type="button" data-add-guest disabled>
+          + Добавить гостя
+        </button>
+        <button class="btn btn--solid" type="button" data-submit-rsvp disabled>
+          Отправить
+        </button>
+      </div>
+      <p class="modal__note">Форму можно будет заполнить позже — функциональность в разработке.</p>
+    </form>
+  </dialog>
+
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

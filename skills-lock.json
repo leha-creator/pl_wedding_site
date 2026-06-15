@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "express-rest-api": {
+      "source": "pluginagentmarketplace/custom-plugin-nodejs",
+      "sourceType": "github",
+      "skillPath": "skills/express-rest-api/SKILL.md",
+      "computedHash": "a8c4f3a426aa036af7d26b0d8ca22c57d1ce27ed76d19a6d40c48c4b4a5c5b3c"
+    }
+  }
+}

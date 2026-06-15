@@ -23,3 +23,4 @@ Thumbs.db
 # Редакторы
 .vscode/
 *.swp
+.playwright-mcp/

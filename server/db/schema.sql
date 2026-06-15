@@ -1,0 +1,14 @@
+-- Схема базы данных свадебного приглашения.
+-- Заглушка каркаса: реальные таблицы (анкеты гостей, счётчик посещений)
+-- добавляются в последующих фичах. Применять вручную:
+--   psql "$DATABASE_URL" -f server/db/schema.sql
+
+-- Пример будущей таблицы анкеты гостя (закомментирована до соответствующей фичи):
+-- CREATE TABLE IF NOT EXISTS rsvp (
+--   id          BIGSERIAL PRIMARY KEY,
+--   token       UUID NOT NULL UNIQUE,
+--   attending   BOOLEAN NOT NULL,
+--   guests      JSONB NOT NULL,
+--   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+--   updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- );

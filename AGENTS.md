@@ -28,18 +28,36 @@ pavel-elizabeth/
 ├── photo_3.jpg             # Фото перед блоком «Детали»
 ├── photo_4.jpg             # Доп. фото
 ├── photo_place.PNG         # Фото локации (геокупол)
+├── package.json            # Зависимости и npm-скрипты (start, dev)
+├── .env.example            # Шаблон переменных окружения
+├── public/                 # Статика фронтенда (отдаётся Express)
+│   ├── index.html          # Лендинг-заглушка
+│   ├── css/styles.css
+│   └── js/main.js
+├── server/                 # Express-приложение (слоистая архитектура)
+│   ├── index.js            # Точка входа: listen(PORT), graceful shutdown
+│   ├── app.js              # Сборка приложения и middleware
+│   ├── config/             # env.js (валидация окружения), logger.js
+│   ├── db/                 # pool.js (pg.Pool), schema.sql
+│   ├── middleware/         # logger, error-handler, not-found
+│   ├── routes/ controllers/ services/ repositories/ models/  # слои (заполняются по фичам)
 ├── .ai-factory/            # Контекст AI Factory (конфиг, описание, правила)
 ├── .mcp.json               # Конфигурация MCP-серверов
 └── .claude/                # Скиллы и агенты Claude Code
 ```
 
-> Исходный код (`public/`, `server/`) пока не создан — структура будет
-> сформирована на этапе реализации согласно `.ai-factory/ARCHITECTURE.md`.
+> Каркас слоёв (`routes/controllers/services/repositories/models`) создан, но
+> доменные модули наполняются в последующих фичах согласно
+> `.ai-factory/ARCHITECTURE.md`.
 
 ## Ключевые точки входа
 
 | Файл | Назначение |
 |------|------------|
+| server/index.js | Точка входа сервера (listen, graceful shutdown) |
+| server/app.js | Сборка Express-приложения и middleware |
+| server/config/env.js | Загрузка и валидация переменных окружения |
+| server/db/pool.js | Пул подключений PostgreSQL (`pg.Pool`) |
 | project.md | Техническое задание: содержание и блоки сайта |
 | .ai-factory/DESCRIPTION.md | Спецификация проекта и стек |
 | .ai-factory/ARCHITECTURE.md | Архитектурные правила и структура папок |
@@ -49,7 +67,8 @@ pavel-elizabeth/
 
 | Документ | Путь | Описание |
 |----------|------|----------|
-| README | README.md | Лендинг-страница проекта (создаётся через `/aif-docs`) |
+| README | README.md | Лендинг-страница проекта |
+| Начало работы | docs/getting-started.md | Установка, окружение, запуск, проверка, структура |
 
 ## AI-контекстные файлы
 
@@ -65,5 +84,6 @@ pavel-elizabeth/
 - Разбивайте составные shell-команды на отдельные шаги, не объединяйте их через `&&`.
   - Неверно: `git checkout main && git pull`
   - Верно: сначала `git checkout main`, затем `git pull origin main`
-- Git в проекте пока не инициализирован (`git.enabled: false` в `.ai-factory/config.yaml`).
+- Git включён (`git.enabled: true`), но автосоздание веток отключено
+  (`git.create_branches: false`) — работа идёт в текущей ветке.
 - Для SQL используйте только параметризованные запросы `pg` — без конкатенации строк.

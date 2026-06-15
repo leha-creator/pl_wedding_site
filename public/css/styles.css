@@ -584,6 +584,33 @@
     max-width: 32ch;
   }
 
+  /* --- Крупная дата над календарём --- */
+  .date-headline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1em;
+    font-family: var(--font-display);
+    line-height: 1;
+  }
+  .date-headline__day {
+    font-size: var(--fs-700);
+    font-weight: 600;
+    color: var(--c-gold);
+  }
+  .date-headline__rest {
+    font-size: var(--fs-500);
+    color: var(--c-on-dark);
+  }
+  .date-headline__weekday {
+    font-family: var(--font-text);
+    font-size: var(--fs-100);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--c-on-dark-soft);
+    margin-top: var(--space-2);
+  }
+
   /* --- Календарь августа --- */
   .calendar {
     background: rgba(243, 237, 226, 0.06);
@@ -696,6 +723,11 @@
   .location__address {
     color: var(--text-muted);
     line-height: var(--lh-base);
+  }
+  .location__address-note {
+    font-style: italic;
+    font-size: var(--fs-200);
+    opacity: 0.85;
   }
 
   /* --- Анкета: дедлайн --- */

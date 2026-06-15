@@ -93,6 +93,11 @@
       <div class="container col-center stack">
         <p class="eyebrow" data-reveal>Save the date</p>
         <h2 id="date-title" data-reveal>Мы ждём вас</h2>
+        <p class="date-headline" data-reveal>
+          <span class="date-headline__day">24</span>
+          <span class="date-headline__rest">августа&nbsp;2025</span>
+          <span class="date-headline__weekday">воскресенье</span>
+        </p>
 
         <figure class="calendar" data-reveal aria-label="Календарь: 24 августа 2025 года">
           <figcaption class="calendar__month">Август 2025</figcaption>
@@ -160,10 +165,20 @@
           <p class="eyebrow">Локация</p>
           <h2 id="location-title">Геокупол<br />«Luxury&nbsp;forest»</h2>
           <p class="location__address">
-            Место проведения торжества.<br />
-            Адрес уточняется и будет добавлен здесь.
+            Место проведения торжества&nbsp;— геокупол «Luxury&nbsp;forest».
+            <br />
+            <!-- TODO: заменить на финальный точный адрес, когда будет подтверждён -->
+            <span class="location__address-note">Точный адрес уточняется.</span>
           </p>
-          <a class="btn btn--outline" href="#" rel="noopener" data-map-link>
+          <!-- TODO: при наличии точного адреса заменить поисковый запрос на прямую
+               ссылку с координатами/пином (Яндекс/Google Maps) -->
+          <a
+            class="btn btn--outline"
+            href="https://yandex.ru/maps/?text=%D0%B3%D0%B5%D0%BE%D0%BA%D1%83%D0%BF%D0%BE%D0%BB%20Luxury%20forest"
+            target="_blank"
+            rel="noopener"
+            data-map-link
+          >
             Открыть на карте
           </a>
         </div>

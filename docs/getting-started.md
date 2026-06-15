@@ -1,4 +1,4 @@
-[Назад к README](../README.md)
+[Назад к README](../README.md) · [Фронтенд и вёрстка →](frontend.md)
 
 # Начало работы
 
@@ -56,11 +56,17 @@ curl http://localhost:3000/api/health
 # -> {"status":"ok"}
 ```
 
-Лендинг-заглушка отдаётся из `public/`:
+Лендинг отдаётся из `public/`:
 
 ```bash
 curl http://localhost:3000/
 # -> HTML страницы «Павел и Елизавета»
+```
+
+Для быстрого предпросмотра вёрстки без БД есть отдельный сервер статики:
+
+```bash
+npm run preview        # http://localhost:4173
 ```
 
 Несуществующий путь возвращает структурированный JSON с кодом 404:
@@ -86,9 +92,12 @@ psql "$DATABASE_URL" -f server/db/schema.sql
 
 ```
 public/                  # Статика фронтенда (отдаётся Express)
-├── index.html           # Лендинг-заглушка
-├── css/styles.css
-└── js/main.js
+├── index.html           # Лендинг: 8 секций + модалка анкеты (каркас)
+├── css/styles.css       # Дизайн-система в @layer
+├── js/main.js           # scroll-reveal, плавный скролл, параллакс, модалка
+├── fonts/               # Self-host шрифты (woff2, кириллица)
+└── images/              # Оптимизированные responsive-изображения
+scripts/                 # optimize-images.js (sharp), preview.js
 server/
 ├── index.js             # Точка входа: listen(PORT), graceful shutdown
 ├── app.js               # Сборка приложения и middleware
@@ -110,5 +119,6 @@ server/
 
 ## See Also
 
+- [Фронтенд и вёрстка](frontend.md) — секции лендинга, дизайн-система, шрифты, изображения
 - [README](../README.md) — обзор проекта и быстрый старт
 - [Архитектура](../.ai-factory/ARCHITECTURE.md) — правила слоёв и зависимости

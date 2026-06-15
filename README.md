@@ -23,6 +23,14 @@ npm start                   # запуск сервера на PORT (по умо
 curl http://localhost:3000/api/health   # -> { "status": "ok" }
 ```
 
+## npm-скрипты
+
+| Скрипт | Назначение |
+|--------|------------|
+| `npm start` / `npm run dev` | Запуск сервера (`dev` — с авто-перезагрузкой) |
+| `npm run images:optimize` | Сжатие `photo_*` в responsive `webp`/`jpg` (`public/images/`) |
+| `npm run preview` | Превью статики `public/` без БД (`http://localhost:4173`) |
+
 ## Переменные окружения
 
 См. `.env.example`. Обязательные: `DATABASE_URL`. Опциональные: `PORT`, `LOG_LEVEL`.
@@ -33,9 +41,14 @@ curl http://localhost:3000/api/health   # -> { "status": "ok" }
 [`.ai-factory/ARCHITECTURE.md`](.ai-factory/ARCHITECTURE.md).
 
 ```
-public/   — статика фронтенда
+public/   — статика фронтенда (лендинг, стили @layer, шрифты, images, JS)
 server/   — Express-приложение (routes → controllers → services → repositories)
+scripts/  — оптимизация изображений, превью-сервер
 ```
+
+Лендинг: одностраничное приглашение из 8 секций (обложка, приглашение, дата с
+календарём, локация, тайминг, контакты, детали, анкета) в editorial-свадебном
+стиле. Детали вёрстки — в [Фронтенд и вёрстка](docs/frontend.md).
 
 ---
 
@@ -44,4 +57,6 @@ server/   — Express-приложение (routes → controllers → services 
 | Руководство | Описание |
 |-------------|----------|
 | [Начало работы](docs/getting-started.md) | Установка, переменные окружения, запуск, проверка, структура |
+| [Фронтенд и вёрстка](docs/frontend.md) | Секции лендинга, дизайн-система `@layer`, шрифты, изображения, JS |
+| [Визуальный контроль](docs/visual-qa.md) | Превью, прогон Playwright, эталонные скриншоты |
 | [Архитектура](.ai-factory/ARCHITECTURE.md) | Правила слоёв, зависимости, анти-паттерны |

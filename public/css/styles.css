@@ -1,23 +1,350 @@
-/* Базовые стили-заглушка. Полная верстка лендинга — в последующих фичах. */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ============================================================================
+   Шрифты (self-host, кириллица). Объявлены вне @layer — @font-face не каскадируется.
+   Display: Cormorant Garamond (вариативный subset 500–600).
+   Текст:   PT Serif (400/700).
+   ============================================================================ */
+
+/* --- Cormorant Garamond (display) --- */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-body {
-  font-family: Georgia, "Times New Roman", serif;
-  color: #2b2b2b;
-  background: #f7f3ee;
+/* --- PT Serif (текст) 400 --- */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/pt-serif-400-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/pt-serif-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.placeholder {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  text-align: center;
-  padding: 1rem;
+/* --- PT Serif (текст) 700 --- */
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/pt-serif-700-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/pt-serif-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================================
+   Порядок слоёв каскада. Объявлен заранее — определяет приоритет независимо от
+   порядка написания правил ниже.
+   ============================================================================ */
+@layer tokens, base, layout, components, sections, utilities;
+
+/* ============================================================================
+   TOKENS — дизайн-система: палитра, типографика, отступы, контейнеры, радиусы,
+   z-index. Всё остальное опирается на эти переменные.
+   ============================================================================ */
+@layer tokens {
+  :root {
+    /* --- Палитра (editorial-свадебная, по reference.png) --- */
+    --c-green-900: #1e2a1e; /* самый тёмный фон */
+    --c-green-800: #2f3a2f; /* основной тёмный блок */
+    --c-green-700: #3c4a3a; /* тёмный акцент/границы */
+    --c-ivory: #f3ede2; /* основной светлый фон */
+    --c-cream: #e9dfce; /* тёплый светлый акцент */
+    --c-gold: #b08d57; /* приглушённый золотой акцент */
+    --c-gold-soft: #c9b08a; /* мягкий золотой (линии, бейджи) */
+    --c-near-black: #14150f; /* фон под фото */
+    --c-ink: #23271f; /* основной текст на светлом */
+    --c-ink-soft: #4d5347; /* вторичный текст на светлом */
+    --c-on-dark: #f3ede2; /* текст на тёмном */
+    --c-on-dark-soft: #c4c9ba; /* вторичный текст на тёмном */
+
+    /* Семантические роли (используются в компонентах/секциях) */
+    --bg-page: var(--c-ivory);
+    --text-base: var(--c-ink);
+    --text-muted: var(--c-ink-soft);
+    --accent: var(--c-gold);
+
+    /* --- Типографика --- */
+    --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-text: 'PT Serif', Georgia, 'Times New Roman', serif;
+
+    /* Типошкала (mobile-first, плавная через clamp) */
+    --fs-100: clamp(0.78rem, 0.74rem + 0.2vw, 0.85rem); /* мелкий/капс */
+    --fs-200: clamp(0.92rem, 0.88rem + 0.25vw, 1rem); /* подписи */
+    --fs-300: clamp(1rem, 0.95rem + 0.35vw, 1.13rem); /* базовый текст */
+    --fs-400: clamp(1.2rem, 1.1rem + 0.6vw, 1.5rem); /* лид/крупный текст */
+    --fs-500: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem); /* подзаголовки */
+    --fs-600: clamp(2.1rem, 1.6rem + 2.6vw, 3.6rem); /* заголовки секций */
+    --fs-700: clamp(2.8rem, 1.9rem + 4.6vw, 6rem); /* обложка/имена */
+
+    --lh-tight: 1.05;
+    --lh-snug: 1.25;
+    --lh-base: 1.6;
+    --tracking-caps: 0.22em; /* разрядка для капс-надписей */
+    --tracking-wide: 0.06em;
+
+    /* --- Отступы (шкала по 4px) --- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+    --space-10: 8rem;
+
+    /* Вертикальный ритм секций (mobile → desktop) */
+    --section-pad-y: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+
+    /* --- Контейнеры --- */
+    --container-narrow: 38rem; /* текстовые блоки */
+    --container: 60rem; /* основной */
+    --container-wide: 75rem; /* широкие медиа-секции */
+    --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+
+    /* --- Радиусы --- */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-card: 0.25rem; /* editorial-карточки почти прямые */
+    --radius-pill: 999px;
+
+    /* --- Тени --- */
+    --shadow-card: 0 18px 50px -24px rgba(20, 21, 15, 0.55);
+    --shadow-soft: 0 10px 30px -18px rgba(20, 21, 15, 0.4);
+
+    /* --- z-index-слои --- */
+    --z-deco: 1; /* декоративные оверлеи за контентом */
+    --z-base: 2; /* контент секций */
+    --z-overlap: 5; /* перекрывающие карточки */
+    --z-header: 50;
+    --z-modal: 100;
+
+    /* --- Длительности анимаций --- */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-reveal: 0.8s;
+  }
+}
+
+/* ============================================================================
+   BASE — reset, корневые элементы, базовая типографика.
+   ============================================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-text);
+    font-size: var(--fs-300);
+    line-height: var(--lh-base);
+    color: var(--text-base);
+    background: var(--bg-page);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: var(--lh-tight);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--fs-700);
+  }
+  h2 {
+    font-size: var(--fs-600);
+  }
+  h3 {
+    font-size: var(--fs-500);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease, opacity 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* ============================================================================
+   LAYOUT — контейнеры, базовая сетка и ритм секций (mobile-first).
+   ============================================================================ */
+@layer layout {
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .container--narrow {
+    max-width: var(--container-narrow);
+  }
+
+  .container--wide {
+    max-width: var(--container-wide);
+  }
+
+  /* Секция — базовый строительный блок лендинга */
+  .section {
+    position: relative;
+    padding-block: var(--section-pad-y);
+    isolation: isolate; /* локальный контекст наложений для z-index-токенов */
+  }
+
+  /* Чередование тёмных/светлых блоков */
+  .section--light {
+    background: var(--c-ivory);
+    color: var(--c-ink);
+  }
+  .section--cream {
+    background: var(--c-cream);
+    color: var(--c-ink);
+  }
+  .section--dark {
+    background: var(--c-green-800);
+    color: var(--c-on-dark);
+  }
+  .section--darker {
+    background: var(--c-green-900);
+    color: var(--c-on-dark);
+  }
+
+  /* Вертикальный поток внутри секции */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .stack--lg {
+    gap: var(--space-6);
+  }
+
+  /* Центрированная колонка контента */
+  .col-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-4);
+  }
+}
+
+/* ============================================================================
+   UTILITIES — мелкие помощники.
+   ============================================================================ */
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+
+  /* Капс-надпись с разрядкой (eyebrow / SAVE THE DATE) */
+  .eyebrow {
+    font-family: var(--font-text);
+    font-size: var(--fs-100);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--accent);
+  }
 }

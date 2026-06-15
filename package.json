@@ -6,7 +6,9 @@
   "type": "commonjs",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
+    "dev": "node --watch server/index.js",
+    "images:optimize": "node scripts/optimize-images.js",
+    "preview": "node scripts/preview.js"
   },
   "engines": {
     "node": ">=18"
@@ -17,5 +19,8 @@
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
     "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.1"
   }
 }

@@ -28,12 +28,17 @@ pavel-elizabeth/
 ├── photo_3.jpg             # Фото перед блоком «Детали»
 ├── photo_4.jpg             # Доп. фото
 ├── photo_place.PNG         # Фото локации (геокупол)
-├── package.json            # Зависимости и npm-скрипты (start, dev)
+├── package.json            # Зависимости и npm-скрипты (start, dev, images:optimize, preview)
 ├── .env.example            # Шаблон переменных окружения
+├── scripts/                # Вспомогательные скрипты
+│   ├── optimize-images.js  # sharp: responsive webp/jpg из photo_* в public/images
+│   └── preview.js          # Статический сервер public/ для визуального контроля (без БД)
 ├── public/                 # Статика фронтенда (отдаётся Express)
-│   ├── index.html          # Лендинг-заглушка
-│   ├── css/styles.css
-│   └── js/main.js
+│   ├── index.html          # Лендинг: 8 секций, модалка анкеты (каркас)
+│   ├── css/styles.css      # Дизайн-система в @layer (tokens/base/layout/components/sections)
+│   ├── js/main.js          # scroll-reveal, плавный скролл, параллакс, модалка
+│   ├── fonts/              # Self-host шрифты (Cormorant Garamond, PT Serif; woff2, кириллица)
+│   └── images/             # Оптимизированные responsive-изображения (480/768/1280)
 ├── server/                 # Express-приложение (слоистая архитектура)
 │   ├── index.js            # Точка входа: listen(PORT), graceful shutdown
 │   ├── app.js              # Сборка приложения и middleware
@@ -58,6 +63,10 @@ pavel-elizabeth/
 | server/app.js | Сборка Express-приложения и middleware |
 | server/config/env.js | Загрузка и валидация переменных окружения |
 | server/db/pool.js | Пул подключений PostgreSQL (`pg.Pool`) |
+| public/index.html | Лендинг-приглашение (8 секций + модалка анкеты) |
+| public/css/styles.css | Дизайн-система и вёрстка (CSS `@layer`) |
+| scripts/optimize-images.js | Оптимизация изображений (`npm run images:optimize`) |
+| scripts/preview.js | Превью статики для QA (`npm run preview`) |
 | project.md | Техническое задание: содержание и блоки сайта |
 | .ai-factory/DESCRIPTION.md | Спецификация проекта и стек |
 | .ai-factory/ARCHITECTURE.md | Архитектурные правила и структура папок |
@@ -69,6 +78,7 @@ pavel-elizabeth/
 |----------|------|----------|
 | README | README.md | Лендинг-страница проекта |
 | Начало работы | docs/getting-started.md | Установка, окружение, запуск, проверка, структура |
+| Визуальный контроль | docs/visual-qa.md | Превью, прогон Playwright, эталонные скриншоты, сверка с reference |
 
 ## AI-контекстные файлы
 

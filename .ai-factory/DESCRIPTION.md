@@ -53,7 +53,10 @@
 ## Технологический стек
 
 - **Язык/Frontend:** HTML + CSS + ванильный JavaScript (статическая верстка
-  лендинга, модальное окно анкеты).
+  лендинга, модальное окно анкеты). Шрифты self-hosted (Cormorant Garamond,
+  PT Serif; woff2, кириллица). Стили организованы через CSS `@layer`.
+- **Оптимизация изображений:** `sharp` (devDependency) — генерация responsive
+  `webp`/`jpg` (480/768/1280) из исходных `photo_*` в `public/images/`.
 - **Сервер:** Node.js + Express.
 - **База данных:** PostgreSQL (через драйвер `pg`, без ORM).
 - **Экспорт Excel:** библиотека генерации `.xlsx` (например, `exceljs`).

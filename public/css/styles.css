@@ -495,14 +495,32 @@
     gap: var(--space-2);
     min-width: min(100%, 22rem);
   }
+  .contact-card__role {
+    font-family: var(--font-text);
+    font-size: var(--fs-100);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    color: var(--c-gold);
+  }
   .contact-card__name {
     font-family: var(--font-display);
     font-size: var(--fs-500);
     font-weight: 600;
   }
+  /* Тонкая золотая черта под именем ведущего — отделяет контакты */
+  .contact-card__name::after {
+    content: "";
+    display: block;
+    width: clamp(40px, 6vw, 64px);
+    height: 1px;
+    margin: var(--space-3) auto 0;
+    background: var(--c-gold-soft);
+    opacity: 0.7;
+  }
   .contact-card__line {
     font-size: var(--fs-300);
     color: var(--c-ink-soft);
+    transition: color 0.2s ease;
   }
   .contact-card__line:hover {
     color: var(--c-gold);

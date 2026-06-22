@@ -1,0 +1,321 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/pt-serif-400-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  --admin-bg: #f7f2ea;
+  --admin-surface: #fffaf2;
+  --admin-surface-strong: #efe7d6;
+  --admin-ink: #23271f;
+  --admin-muted: #596050;
+  --admin-line: rgba(62, 79, 39, 0.18);
+  --admin-green: #3e4f27;
+  --admin-gold: #b08d57;
+  --admin-danger: #8a3324;
+  --admin-shadow: 0 18px 48px rgba(35, 39, 31, 0.12);
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-text: 'PT Serif', Georgia, 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--admin-bg);
+  color: var(--admin-ink);
+  font-family: var(--font-text);
+  line-height: 1.5;
+}
+
+button {
+  font: inherit;
+}
+
+.admin-shell {
+  width: min(1120px, calc(100% - 32px));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 28px 0 32px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-eyebrow {
+  margin: 0 0 4px;
+  color: var(--admin-muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.admin-header h1,
+.responses-panel h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.admin-header h1 {
+  font-size: clamp(2.2rem, 1.5rem + 2.4vw, 4rem);
+}
+
+.admin-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-header__meta span,
+.status-strip article,
+.admin-footer {
+  border: 1px solid var(--admin-line);
+  background: rgba(255, 250, 242, 0.82);
+}
+
+.admin-header__meta span {
+  padding: 7px 10px;
+  font-size: 0.9rem;
+  color: var(--admin-muted);
+}
+
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.status-strip article {
+  min-height: 88px;
+  padding: 14px;
+  display: grid;
+  align-content: space-between;
+}
+
+.status-strip span,
+.admin-footer span {
+  color: var(--admin-muted);
+  font-size: 0.84rem;
+}
+
+.status-strip strong {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--admin-green);
+}
+
+.responses-panel {
+  border: 1px solid var(--admin-line);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+}
+
+.responses-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--admin-line);
+}
+
+.responses-panel h2 {
+  font-size: 1.8rem;
+}
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--admin-line);
+  background: var(--admin-surface-strong);
+  color: var(--admin-green);
+  cursor: pointer;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  border-color: var(--admin-gold);
+  outline: 2px solid rgba(176, 141, 87, 0.25);
+  outline-offset: 0;
+}
+
+.icon-button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.state-message {
+  margin: 0;
+  padding: 18px;
+  color: var(--admin-muted);
+}
+
+.state-message.is-error {
+  color: var(--admin-danger);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.responses-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.responses-table th,
+.responses-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--admin-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.responses-table th {
+  background: var(--admin-surface-strong);
+  color: var(--admin-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.responses-table td {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.responses-table th:nth-child(1),
+.responses-table th:nth-child(3) {
+  width: 20%;
+}
+
+.responses-table th:nth-child(2) {
+  width: 60%;
+}
+
+.admin-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px 18px;
+}
+
+.admin-footer strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--admin-green);
+}
+
+@media (max-width: 760px) {
+  .admin-shell {
+    width: min(100% - 20px, 44rem);
+    padding-top: 16px;
+  }
+
+  .admin-header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .admin-header__meta {
+    justify-content: flex-start;
+  }
+
+  .status-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .responses-table,
+  .responses-table thead,
+  .responses-table tbody,
+  .responses-table tr,
+  .responses-table th,
+  .responses-table td {
+    display: block;
+  }
+
+  .responses-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .responses-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--admin-line);
+  }
+
+  .responses-table td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 35%) minmax(0, 1fr);
+    gap: 12px;
+    border: 0;
+    padding: 8px 14px;
+  }
+
+  .responses-table td::before {
+    content: attr(data-label);
+    color: var(--admin-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .admin-footer {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .responses-panel__head,
+  .admin-footer {
+    padding-inline: 12px;
+  }
+
+  .responses-table td {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding-inline: 12px;
+  }
+}

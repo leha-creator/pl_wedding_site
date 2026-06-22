@@ -67,11 +67,60 @@ function parseLogLevel(raw, fallback) {
   return level;
 }
 
+/**
+ * Нормализует опциональный секрет: пустая строка считается отсутствующим значением.
+ * @param {string|undefined} raw
+ * @returns {string|null}
+ */
+function parseOptionalSecret(raw) {
+  if (raw === undefined || raw === null || raw.trim() === '') {
+    return null;
+  }
+  return raw.trim();
+}
+
+/**
+ * Нормализует Telegram-конфигурацию уведомлений.
+ * Оба значения опциональны только вместе: частичная конфигурация почти всегда
+ * означает ошибку деплоя, поэтому сервер падает до старта с понятным сообщением.
+ * @param {{ botToken?: string, chatId?: string }} raw
+ * @returns {{ telegramBotToken: string|null, telegramChatId: string|null }}
+ */
+function parseTelegramConfig(raw) {
+  const telegramBotToken = parseOptionalSecret(raw.botToken);
+  const telegramChatId = parseOptionalSecret(raw.chatId);
+
+  if ((telegramBotToken && !telegramChatId) || (!telegramBotToken && telegramChatId)) {
+    throw new Error(
+      'Некорректная Telegram-конфигурация: задайте обе переменные ' +
+        'TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID либо оставьте обе пустыми.',
+    );
+  }
+
+  return { telegramBotToken, telegramChatId };
+}
+
+const telegramConfig = parseTelegramConfig({
+  botToken: process.env.TELEGRAM_BOT_TOKEN,
+  chatId: process.env.TELEGRAM_CHAT_ID,
+});
+
 const env = Object.freeze({
   nodeEnv: process.env.NODE_ENV || 'development',
   port: parsePort(process.env.PORT, 3000),
   logLevel: parseLogLevel(process.env.LOG_LEVEL, 'info'),
   databaseUrl: requireEnv('DATABASE_URL'),
+  adminUser: parseOptionalSecret(process.env.ADMIN_USER),
+  adminPassword: parseOptionalSecret(process.env.ADMIN_PASSWORD),
+  telegramBotToken: telegramConfig.telegramBotToken,
+  telegramChatId: telegramConfig.telegramChatId,
 });
 
-module.exports = { env, VALID_LOG_LEVELS };
+module.exports = {
+  env,
+  VALID_LOG_LEVELS,
+  parseOptionalSecret,
+  parsePort,
+  parseLogLevel,
+  parseTelegramConfig,
+};

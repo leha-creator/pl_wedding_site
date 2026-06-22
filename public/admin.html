@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админка RSVP — Павел и Елизавета</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#f7f2ea" />
+  <link
+    rel="preload"
+    href="/fonts/cormorant-garamond-cyrillic.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="admin-eyebrow">Павел и Елизавета</p>
+        <h1>Ответы гостей</h1>
+      </div>
+      <div class="admin-header__meta" aria-live="polite">
+        <span id="responses-count">0 анкет</span>
+        <span id="guests-count">0 гостей</span>
+      </div>
+    </header>
+
+    <section class="status-strip" aria-label="Сводка по анкетам">
+      <article>
+        <span>Дети</span>
+        <strong id="children-count">0</strong>
+      </article>
+    </section>
+
+    <section class="responses-panel" aria-labelledby="responses-title">
+      <div class="responses-panel__head">
+        <h2 id="responses-title">Таблица RSVP</h2>
+        <button class="icon-button" type="button" id="refresh-button" aria-label="Обновить таблицу">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+
+      <p class="state-message" id="admin-state" role="status">Загрузка…</p>
+
+      <div class="table-scroll" id="responses-table-wrap" hidden>
+        <table class="responses-table">
+          <thead>
+            <tr>
+              <th scope="col">Телефон</th>
+              <th scope="col">Гости</th>
+              <th scope="col">Обновлено</th>
+            </tr>
+          </thead>
+          <tbody id="responses-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="admin-footer">
+      <span>Посещений сайта</span>
+      <strong id="visits-count">0</strong>
+      <span id="visits-updated"></span>
+    </footer>
+  </main>
+</body>
+</html>

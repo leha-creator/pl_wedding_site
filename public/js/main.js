@@ -129,19 +129,31 @@
 
     var supportsDialog = typeof modal.showModal === 'function';
 
-    openBtn.addEventListener('click', function () {
+    function openModal() {
       if (supportsDialog) {
-        modal.showModal();
-      } else {
-        modal.setAttribute('open', '');
+        if (!modal.open) modal.showModal();
+        return;
       }
+      modal.setAttribute('open', '');
+    }
+
+    function closeModal() {
+      if (typeof modal.close === 'function') {
+        modal.close();
+        return;
+      }
+      modal.removeAttribute('open');
+    }
+
+    openBtn.addEventListener('click', function () {
+      openModal();
       log('debug', 'модалка анкеты открыта');
     });
 
     // Закрытие по клику на backdrop (вне .modal__inner)
     modal.addEventListener('click', function (event) {
       if (event.target === modal) {
-        modal.close();
+        closeModal();
         log('debug', 'модалка закрыта по клику на фон');
       }
     });

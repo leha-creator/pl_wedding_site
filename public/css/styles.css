@@ -77,11 +77,11 @@
 @layer tokens {
   :root {
     /* --- Палитра (editorial-свадебная, по reference.png) --- */
-    --c-green-900: #1e2a1e; /* самый тёмный фон */
-    --c-green-800: #2f3a2f; /* основной тёмный блок */
-    --c-green-700: #3c4a3a; /* тёмный акцент/границы */
-    --c-ivory: #f3ede2; /* основной светлый фон */
-    --c-cream: #e9dfce; /* тёплый светлый акцент */
+    --c-green-900: #3e4f27; /* самый тёмный фон (осветлён ещё, тёплый оливковый) */
+    --c-green-800: #586a49; /* основной тёмный блок (осветлён ещё, мягкий лесной) */
+    --c-green-700: #5a6c56; /* тёмный акцент/границы (осветлён ещё) */
+    --c-ivory: #f7f2ea; /* основной светлый фон (чуть светлее/теплее) */
+    --c-cream: #efe7d6; /* тёплый светлый акцент (чуть светлее) */
     --c-gold: #b08d57; /* приглушённый золотой акцент */
     --c-gold-soft: #c9b08a; /* мягкий золотой (линии, бейджи) */
     --c-near-black: #14150f; /* фон под фото */
@@ -134,6 +134,7 @@
     --container-narrow: 38rem; /* текстовые блоки */
     --container: 60rem; /* основной */
     --container-wide: 75rem; /* широкие медиа-секции */
+    --page-shell-width: 37.5rem; /* 600px: центральная лента сайта на широких экранах */
     --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
 
     /* --- Радиусы --- */
@@ -191,9 +192,21 @@
     font-size: var(--fs-300);
     line-height: var(--lh-base);
     color: var(--text-base);
-    background: var(--bg-page);
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgba(201, 176, 138, 0.16), transparent 60%),
+      linear-gradient(180deg, #e6ddcd, #d7cbb8 42%, #4d5f3b 100%);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  main {
+    width: min(100%, var(--page-shell-width));
+    margin-inline: auto;
+    background: var(--bg-page);
+    box-shadow:
+      0 0 0 1px rgba(255, 250, 242, 0.18),
+      0 0 72px rgba(20, 21, 15, 0.26);
   }
 
   img,
@@ -374,6 +387,11 @@
   .btn:hover {
     transform: translateY(-2px);
   }
+  .btn:disabled {
+    opacity: 0.62;
+    cursor: wait;
+    transform: none;
+  }
   .btn--solid {
     background: var(--c-gold);
     color: var(--c-near-black);
@@ -429,12 +447,30 @@
     opacity: 0.7;
   }
 
-  /* --- Фото-разделители между блоками (full-bleed, перекрытие краёв) --- */
+  /* --- Фото-разделители между блоками (full-bleed, рваные края, наезд) ---
+     Маска даёт волнообразно «оборванные» верх и низ; отрицательные внешние
+     отступы заводят фото на соседние секции, а прозрачные зоны рвани открывают
+     их фон — фото интегрируется в окружение, а не лежит ровным прямоугольником. */
   .photo-divider {
+    /* верхняя кромка: непрозрачно под волной (рваный верх) */
+    --wave-cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,48 C220,118 480,4 720,40 C940,72 1080,108 1200,64 L1200,120 L0,120 Z'/%3E%3C/svg%3E");
+    /* нижняя кромка: зеркальная волна (рваный низ) */
+    --wave-cut-flip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,72 C220,2 480,116 720,80 C940,48 1080,12 1200,56 L1200,0 L0,0 Z'/%3E%3C/svg%3E");
     position: relative;
+    z-index: var(--z-overlap);
     height: clamp(220px, 45vh, 460px);
+    /* наезд на соседние секции сверху и снизу */
+    margin-block: calc(-1 * clamp(28px, 4vw, 56px));
     overflow: hidden;
     background: var(--c-near-black);
+    -webkit-mask:
+      var(--wave-cut) top / 100% 48px no-repeat,
+      linear-gradient(#000, #000) center / 100% calc(100% - 88px) no-repeat,
+      var(--wave-cut-flip) bottom / 100% 48px no-repeat;
+    mask:
+      var(--wave-cut) top / 100% 48px no-repeat,
+      linear-gradient(#000, #000) center / 100% calc(100% - 88px) no-repeat,
+      var(--wave-cut-flip) bottom / 100% 48px no-repeat;
   }
   .photo-divider picture,
   .photo-divider img {
@@ -452,37 +488,87 @@
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(20, 21, 15, 0.35),
-      rgba(20, 21, 15, 0) 30%,
-      rgba(20, 21, 15, 0) 70%,
-      rgba(20, 21, 15, 0.35)
+      rgba(20, 21, 15, 0.3),
+      rgba(20, 21, 15, 0) 28%,
+      rgba(20, 21, 15, 0) 72%,
+      rgba(20, 21, 15, 0.3)
     );
     z-index: var(--z-base);
   }
-
-  /* --- Монограмма-амперсанд (фиксированный бейдж) --- */
-  .brand-mark {
-    position: fixed;
-    top: var(--space-4);
-    left: var(--space-4);
-    z-index: var(--z-header);
-    font-family: var(--font-display);
-    font-size: var(--fs-400);
-    font-weight: 600;
-    line-height: 1;
-    color: var(--c-on-dark);
-    letter-spacing: 0.02em;
-    text-shadow: 0 1px 12px rgba(20, 21, 15, 0.6);
-    mix-blend-mode: difference;
+  /* --- photo_4: рамка-сердце с рваным, «нарисованным от руки» краем (в блоке анкеты) --- */
+  /* К гладкому контуру сердца применён feTurbulence + смещение (feDisplacementMap),
+     поэтому край получается дрожащим/рваным — как обведённый рукой. Тот же фильтр
+     с тем же seed используется для линии-рамки, чтобы она ложилась ровно на край.
+     Тёмно-зелёный фон секции анкеты «закрывает» углы фото — как лист бумаги
+     перекрывает края фото в reference_3.png. */
+  .heart-photo__frame {
+    --heart-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'%3E%3Cdefs%3E%3Cfilter id='hr' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='13' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23hr)' fill='%23fff' d='M100 168 C38 120 10 80 10 48 C10 20 32 6 55 6 C77 6 92 20 100 38 C108 20 123 6 145 6 C168 6 190 20 190 48 C190 80 162 120 100 168 Z'/%3E%3C/svg%3E");
+    --heart-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 180'%3E%3Cdefs%3E%3Cfilter id='hl' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='13' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23hl)' fill='none' stroke='%23c9b08a' stroke-width='2.4' stroke-linejoin='round' d='M100 168 C38 120 10 80 10 48 C10 20 32 6 55 6 C77 6 92 20 100 38 C108 20 123 6 145 6 C168 6 190 20 190 48 C190 80 162 120 100 168 Z'/%3E%3C/svg%3E");
+    position: relative;
+    width: min(74vw, 340px);
+    aspect-ratio: 200 / 180;
+    /* Небольшие отрицательные поля гасят прозрачную кромку сердца (контур не доходит
+       до краёв box) — лишний воздух под фото уходит. Сверху оставляем чуть больше. */
+    margin-top: calc(-1 * var(--space-2) + 15px);
+    margin-bottom: calc(-1 * var(--space-4));
+    filter: drop-shadow(0 16px 34px rgba(8, 12, 5, 0.5));
+    transform-origin: 50% 58%;
+    animation: heart-photo-beat 3.8s ease-in-out infinite;
+    will-change: transform;
   }
-  .brand-mark__amp {
-    color: var(--c-gold);
-    font-style: italic;
-    padding-inline: 0.05em;
+  /* picture абсолютным слоем — чтобы высоту рамки задавал aspect-ratio, а не
+     интринсик портретного фото (иначе сердце вписывается с прозрачными полями). */
+  .heart-photo__frame picture {
+    position: absolute;
+    inset: 0;
   }
-
-  /* --- Карточка-контакт (ivory-карточка) --- */
+  .heart-photo__frame picture,
+  .heart-photo__frame img {
+    width: 100%;
+    height: 100%;
+  }
+  /* Кадрируем по сомкнутым рукам — они в центре сердца */
+  .heart-photo__frame img {
+    object-fit: cover;
+    object-position: center 72%;
+    -webkit-mask: var(--heart-mask) center / contain no-repeat;
+    mask: var(--heart-mask) center / contain no-repeat;
+  }
+  /* «Нарисованная от руки» линия-рамка поверх рваного края фото */
+  .heart-photo__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--heart-line) center / contain no-repeat;
+    pointer-events: none;
+  }
+  @keyframes heart-photo-beat {
+    0%,
+    46%,
+    100% {
+      transform: scale(1);
+    }
+    12% {
+      transform: scale(1.018);
+    }
+    20% {
+      transform: scale(0.996);
+    }
+    30% {
+      transform: scale(1.012);
+    }
+  }
+  /* #contacts: снимаем локальную изоляцию, чтобы карточка поднялась НАД
+     фото-разделителем (у него z-index: var(--z-overlap)) и наехала на фото,
+     при этом кремовый фон секции остаётся под волной фото (как и было). */
+  #contacts {
+    isolation: auto;
+  }
   .contact-card {
+    /* Карточка наезжает нижним краем сверху на следующее фото. */
+    position: relative;
+    z-index: calc(var(--z-overlap) + 1);
+    margin-bottom: calc(-1 * var(--section-pad-y) - clamp(40px, 7vw, 72px));
     background: var(--c-ivory);
     color: var(--c-ink);
     border: 1px solid var(--c-gold-soft);
@@ -526,31 +612,6 @@
     color: var(--c-gold);
   }
 
-  /* --- Подвал --- */
-  .site-footer {
-    background: var(--c-near-black);
-    color: var(--c-on-dark-soft);
-    text-align: center;
-    padding-block: var(--space-7);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
-  }
-  .site-footer__mark {
-    font-family: var(--font-display);
-    font-size: var(--fs-500);
-    color: var(--c-on-dark);
-  }
-  .site-footer__mark span {
-    color: var(--c-gold);
-    font-style: italic;
-  }
-  .site-footer__date {
-    font-size: var(--fs-100);
-    letter-spacing: var(--tracking-caps);
-    text-transform: uppercase;
-  }
 }
 
 /* ============================================================================
@@ -559,16 +620,16 @@
 @layer sections {
   /* --- Чередование тёмных/светлых с мягкими градиентами --- */
   .section--light {
-    background: linear-gradient(180deg, var(--c-ivory), #efe7d9);
+    background: linear-gradient(180deg, var(--c-ivory), #f1ebdf);
   }
   .section--cream {
-    background: linear-gradient(180deg, var(--c-cream), #e3d8c4);
+    background: linear-gradient(180deg, var(--c-cream), #e7dcc8);
   }
   .section--dark {
     background: linear-gradient(180deg, var(--c-green-800), var(--c-green-900));
   }
   .section--darker {
-    background: radial-gradient(120% 80% at 50% 0%, #233223, var(--c-green-900));
+    background: radial-gradient(120% 80% at 50% 0%, #53663a, var(--c-green-900));
   }
 
   /* --- Переходы между блоками: волна цвета следующей секции --- */
@@ -582,15 +643,24 @@
     --wave-fill: var(--c-green-800);
     --wave-on: 1;
   }
-  /* дата → локация (cream) */
+  /* дата (тёмно-зелёная) → локация (фото): прямой стык, фото со scrim */
   #date {
-    --wave-fill: var(--c-cream);
-    --wave-on: 1;
+    --wave-on: 0;
+    z-index: calc(var(--z-overlap) + 1);
   }
   /* локация → тайминг (тёмно-зелёный) */
   #location {
     --wave-fill: var(--c-green-800);
     --wave-on: 1;
+  }
+  /* детали (кремовая) → анкета (тёмно-зелёная): волна зелёного «вытекает» вниз */
+  #details {
+    --wave-fill: var(--c-green-900);
+    --wave-on: 1;
+  }
+  /* Анкета — последняя секция: убираем лишний воздух под сердцем */
+  #rsvp {
+    padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
   }
 
   /* --- Общая типографика секций --- */
@@ -629,21 +699,41 @@
     margin-top: var(--space-2);
   }
 
-  /* --- Календарь августа --- */
+  /* --- Календарь августа: frameless, дата-сердце, наезд на фото снизу --- */
+  /* Фон прозрачен сверху и плотно-зелёный снизу: на секции панели не видно
+     (frameless), но нижняя часть непрозрачна и «наезжает» на фото локации, не
+     просвечивая. Ширина ограничена — по бокам виден блок ниже. */
   .calendar {
-    background: rgba(243, 237, 226, 0.06);
-    border: 1px solid rgba(201, 176, 138, 0.4);
-    border-radius: var(--radius-card);
-    padding: var(--space-5);
-    max-width: 30rem;
+    position: relative;
+    max-width: 22rem;
     width: 100%;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem) clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    background: var(--c-green-900);
+    z-index: var(--z-overlap);
+    margin-bottom: calc(-1 * var(--section-pad-y) - clamp(40px, 7vw, 72px));
   }
-  .calendar__month {
-    font-family: var(--font-display);
-    font-size: var(--fs-500);
-    text-align: center;
-    margin-bottom: var(--space-3);
-    color: var(--c-on-dark);
+  /* Угловые орнаменты-лозы (ornament.svg) — только низ-слева и верх-справа.
+     Перекрашиваем в золото через mask (исходник одноцветный, fill #000). */
+  .calendar__corner {
+    position: absolute;
+    width: clamp(5rem, 3.5rem + 7vw, 8rem);
+    aspect-ratio: 1280 / 1266;
+    background-color: var(--c-gold-soft);
+    -webkit-mask: url('/images/ornament.svg') no-repeat center / contain;
+    mask: url('/images/ornament.svg') no-repeat center / contain;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  .calendar__corner--bl {
+    left: -0.75rem;
+    bottom: -0.75rem;
+  }
+  /* Верх-справа: разворачиваем нижне-левый уголок на 180° */
+  .calendar__corner--tr {
+    top: -0.75rem;
+    right: -0.75rem;
+    transform: rotate(180deg);
   }
   .calendar__table {
     width: 100%;
@@ -654,34 +744,46 @@
     font-family: var(--font-text);
     font-size: var(--fs-100);
     font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
     color: var(--c-gold-soft);
-    padding-bottom: var(--space-2);
+    padding-bottom: var(--space-3);
   }
   .calendar__table td {
-    font-size: var(--fs-200);
-    padding: 0.4em 0;
-    color: var(--c-on-dark-soft);
+    font-family: var(--font-display);
+    font-size: var(--fs-400);
+    font-weight: 500;
+    padding: 0.28em 0;
+    color: var(--c-on-dark);
   }
+  /* Выделенный день — число на золотом сердце */
   .calendar__day-marked {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.1em;
-    height: 2.1em;
-    color: var(--c-near-black);
-    font-weight: 700;
-    background: var(--c-gold);
-    border-radius: var(--radius-pill);
+    display: inline-grid;
+    place-items: center;
+    width: 1.8em;
+    height: 1.8em;
+    line-height: 1;
   }
-  .calendar__heart {
+  .calendar__heart-bg {
     position: absolute;
-    top: -0.5em;
-    right: -0.4em;
-    font-size: 0.7em;
-    color: #b3543f;
+    top: 50%;
+    left: 50%;
+    width: 2.05em;
+    height: 2.05em;
+    transform: translate(-50%, -52%);
+    color: var(--c-gold);
+    pointer-events: none;
+  }
+  .calendar__heart-bg path {
+    fill: currentColor;
+  }
+  .calendar__day-num {
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    line-height: 1;
+    transform: translate(0.12em, -0.2em);
+    color: var(--c-near-black);
   }
 
   /* --- Тайминг --- */
@@ -694,7 +796,7 @@
   }
   .timeline__item {
     display: grid;
-    grid-template-columns: 4.5rem auto 1fr;
+    grid-template-columns: 4.5rem 1fr;
     align-items: center;
     gap: var(--space-4);
     padding-bottom: var(--space-4);
@@ -711,43 +813,56 @@
     font-weight: 600;
     color: var(--c-gold-soft);
   }
-  .timeline__dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--c-gold);
-    box-shadow: 0 0 0 4px rgba(176, 141, 87, 0.2);
-  }
   .timeline__label {
-    font-size: var(--fs-300);
+    font-family: var(--font-display);
+    font-size: var(--fs-400);
   }
 
-  /* --- Локация: медиа + инфо --- */
-  .location__grid {
-    display: grid;
-    gap: var(--space-6);
+  /* --- Локация: фото на фоне (full-bleed), текст поверх со scrim --- */
+  .section--location {
+    min-height: clamp(30rem, 80vh, 46rem);
+    display: flex;
     align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--c-on-dark);
+    text-align: center;
   }
   .location__media {
-    overflow: hidden;
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    position: absolute;
+    inset: 0;
+    z-index: 0;
   }
-  .location__media img {
+  .location__img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     object-fit: cover;
+    object-position: center;
   }
-  .location__address {
-    color: var(--text-muted);
-    line-height: var(--lh-base);
+  /* Scrim для читабельности текста поверх фото: затемнение по центру + краям */
+  .section--location::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(120% 75% at 50% 50%, rgba(20, 21, 15, 0.6), rgba(20, 21, 15, 0) 72%),
+      linear-gradient(
+        to bottom,
+        rgba(20, 21, 15, 0.5) 0%,
+        rgba(20, 21, 15, 0.35) 40%,
+        rgba(20, 21, 15, 0.5) 74%,
+        rgba(20, 21, 15, 0.8) 100%
+      );
   }
-  .location__address-note {
-    font-style: italic;
-    font-size: var(--fs-200);
-    opacity: 0.85;
+  .location__inner {
+    position: relative;
+    z-index: var(--z-base);
   }
-
+  .location__title {
+    color: #fffaf2;
+    text-shadow: 0 2px 28px rgba(20, 21, 15, 0.8), 0 1px 4px rgba(20, 21, 15, 0.7);
+  }
   /* --- Анкета: дедлайн --- */
   .rsvp__deadline {
     white-space: nowrap;
@@ -779,6 +894,9 @@
   /* --- Декоративный флоральный оверлей за границами блоков --- */
   /* Тонкая ботаническая ветка из SVG, вынесенная за край секции. */
   .deco-leaf {
+    --leaf-rotate: 0deg;
+    --leaf-drift-x: 1rem;
+    --leaf-drift-y: 2.45rem;
     position: absolute;
     z-index: var(--z-deco);
     width: clamp(120px, 22vw, 280px);
@@ -788,19 +906,87 @@
     mask: var(--leaf-shape) center / contain no-repeat;
     opacity: 0.55;
     pointer-events: none;
+    transform: translate3d(0, 0, 0) rotate(var(--leaf-rotate));
+    transform-origin: 50% 18%;
+    animation: deco-leaf-drift 8s ease-in-out infinite alternate;
   }
   :root {
     --leaf-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 C30 24 20 44 24 70 C26 84 38 94 50 96 C62 94 74 84 76 70 C80 44 70 24 50 4 Z M50 18 L50 90' fill='none' stroke='black' stroke-width='3'/%3E%3Cpath d='M50 40 C40 38 32 34 28 28 M50 56 C40 54 32 50 28 44 M50 40 C60 38 68 34 72 28 M50 56 C60 54 68 50 72 44' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E");
   }
   .deco-leaf--tl {
+    --leaf-rotate: -18deg;
+    --leaf-drift-x: clamp(0.75rem, 1.9vw, 1.35rem);
+    --leaf-drift-y: clamp(1.55rem, 3.8vw, 2.75rem);
     top: -3%;
     left: -4%;
-    transform: rotate(-18deg);
   }
   .deco-leaf--br {
+    --leaf-rotate: 168deg;
+    --leaf-drift-x: clamp(-1.35rem, -1.9vw, -0.75rem);
+    --leaf-drift-y: clamp(1.65rem, 4vw, 2.9rem);
     bottom: -4%;
     right: -4%;
-    transform: rotate(168deg);
+    animation-duration: 9.5s;
+  }
+  @keyframes deco-leaf-drift {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(calc(var(--leaf-rotate) - 0.8deg));
+    }
+    55% {
+      transform: translate3d(
+          calc(var(--leaf-drift-x) * 0.55),
+          calc(var(--leaf-drift-y) * 0.6),
+          0
+        )
+        rotate(calc(var(--leaf-rotate) + 0.7deg));
+    }
+    100% {
+      transform: translate3d(var(--leaf-drift-x), var(--leaf-drift-y), 0)
+        rotate(calc(var(--leaf-rotate) + 1.4deg));
+    }
+  }
+
+  /* --- Боковой арт-декор (роза, сердца) — едва заметные акценты по краям.
+     Перекрашиваются через mask под цвет фона, с низкой непрозрачностью. --- */
+  .deco-art {
+    position: absolute;
+    z-index: var(--z-deco);
+    background-color: var(--deco-color, var(--c-gold-soft));
+    -webkit-mask: var(--art-shape) center / contain no-repeat;
+    mask: var(--art-shape) center / contain no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  #timing {
+    overflow-x: clip;
+  }
+  #contacts .container {
+    position: relative;
+    z-index: calc(var(--z-overlap) + 1);
+  }
+  .deco-art--flower {
+    --art-shape: url('/images/flower.svg');
+    width: clamp(170px, 26vw, 360px);
+    aspect-ratio: 1280 / 986;
+  }
+  .deco-art--hearts {
+    --art-shape: url('/images/hearts.svg');
+    width: clamp(150px, 22vw, 300px);
+    aspect-ratio: 1280 / 798;
+  }
+  /* Размещение конкретных экземпляров */
+  .deco-art--timing {
+    top: 6%;
+    right: -7%;
+    transform: rotate(6deg);
+  }
+  .deco-art--contacts {
+    --deco-color: var(--c-green-700);
+    left: clamp(-4rem, -6vw, -1.5rem);
+    bottom: 10%;
+    width: clamp(170px, 24vw, 320px);
+    opacity: 0.09;
+    transform: rotate(10deg);
   }
 
   /* --- Карточка поверх фото (ivory-card overlap) --- */
@@ -849,10 +1035,10 @@
     z-index: 1;
     background: linear-gradient(
         to bottom,
-        rgba(20, 21, 15, 0.45) 0%,
-        rgba(20, 21, 15, 0.1) 35%,
-        rgba(20, 21, 15, 0.55) 80%,
-        rgba(20, 21, 15, 0.85) 100%
+        rgba(20, 21, 15, 0.5) 0%,
+        rgba(20, 21, 15, 0.2) 32%,
+        rgba(20, 21, 15, 0.55) 68%,
+        rgba(20, 21, 15, 0.9) 100%
       );
   }
   .cover__inner {
@@ -860,14 +1046,12 @@
     z-index: var(--z-base);
     gap: var(--space-4);
   }
-  .cover__eyebrow {
-    color: var(--c-gold-soft);
-  }
   .cover__title {
     font-size: var(--fs-700);
     font-weight: 600;
     line-height: 0.95;
-    text-shadow: 0 2px 30px rgba(20, 21, 15, 0.5);
+    color: #fffaf2;
+    text-shadow: 0 2px 30px rgba(20, 21, 15, 0.75), 0 1px 4px rgba(20, 21, 15, 0.6);
   }
   .cover__amp {
     display: block;
@@ -884,8 +1068,8 @@
     font-size: var(--fs-400);
     max-width: 26ch;
     margin-inline: auto;
-    color: var(--c-on-dark);
-    text-shadow: 0 1px 16px rgba(20, 21, 15, 0.7);
+    color: #f6f1e8;
+    text-shadow: 0 1px 18px rgba(20, 21, 15, 0.9), 0 1px 4px rgba(20, 21, 15, 0.7);
   }
   .cover__verse-ref {
     display: block;
@@ -919,88 +1103,12 @@
 }
 
 /* ============================================================================
-   COMPONENTS (доп.) — вертикальный повёрнутый текст (Задача 7).
-   ============================================================================ */
-@layer components {
-  .vtext {
-    font-family: var(--font-text);
-    font-size: var(--fs-100);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-caps);
-    color: var(--c-gold);
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    white-space: nowrap;
-  }
-}
-
-/* ============================================================================
    SECTIONS (доп.) — асимметричная/offset-раскладка на широких экранах (Задача 7).
    Базовая (mobile) раскладка — выше; здесь смещения для desktop.
    ============================================================================ */
 @layer sections {
-  /* Вертикальная подпись локации спрятана на мобильном, видна на desktop */
-  .location__vtext {
-    display: none;
-  }
-
   @media (min-width: 56rem) {
-    /* --- Локация: асимметричная offset-сетка с перекрытием карточки --- */
-    #location {
-      overflow: clip;
-    }
-    .location__grid {
-      grid-template-columns: 1.55fr 1fr;
-      align-items: center;
-      column-gap: 0;
-    }
-    .location__media {
-      grid-column: 1;
-      grid-row: 1;
-    }
-    .location__media img {
-      aspect-ratio: 5 / 4;
-    }
-    /* Инфо-блок как ivory-карточка, смещённая на фото (overlap) */
-    .location__info {
-      grid-column: 2;
-      grid-row: 1;
-      z-index: var(--z-overlap);
-      margin-left: clamp(-6rem, -5vw, -3rem);
-      background: var(--c-ivory);
-      color: var(--c-ink);
-      border: 1px solid var(--c-gold-soft);
-      box-shadow: var(--shadow-card);
-      padding: var(--space-7) var(--space-6);
-      text-align: left;
-      align-items: flex-start;
-    }
-    .location__vtext {
-      display: block;
-      position: absolute;
-      top: 50%;
-      right: clamp(1rem, 3vw, 3rem);
-      transform: translateY(-50%) rotate(180deg);
-      z-index: var(--z-base);
-    }
-
-    /* --- Дата: крупная дата и календарь центрируются как единый блок --- */
-    .date-headline {
-      margin-bottom: var(--space-2);
-    }
-
     /* --- Тайминг: сдвиг колонки к левому краю (асимметрия) --- */
-    #timing .container {
-      margin-inline: 0 auto;
-      margin-left: clamp(2rem, 12vw, 9rem);
-      align-items: flex-start;
-      text-align: left;
-    }
-    #timing .eyebrow,
-    #timing h2 {
-      text-align: left;
-    }
-
     /* --- Приглашение: смещение текстовой колонки вправо --- */
     #invitation .container {
       margin-inline: auto 0;
@@ -1014,28 +1122,22 @@
    экранах (Задача 8). База выше — одноколоночная, типографика/отступы на clamp.
    ============================================================================ */
 @layer sections {
-  /* Локация: на мобильном строго одна колонка, карточка под фото без смещения */
-  .location__grid {
-    grid-template-columns: 1fr;
-  }
-
   /* Очень узкие экраны (~360px) — поджать декор и календарь */
   @media (max-width: 26rem) {
     .calendar {
-      padding: var(--space-4) var(--space-3);
+      padding: var(--space-6) var(--space-4);
     }
-    .calendar__table td,
+    .calendar__table td {
+      font-size: 1.05rem;
+    }
     .calendar__table th {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
     }
     .deco-leaf {
       opacity: 0.35;
     }
-    .brand-mark {
-      font-size: var(--fs-300);
-    }
     .timeline__item {
-      grid-template-columns: 3.6rem auto 1fr;
+      grid-template-columns: 3.6rem 1fr;
       gap: var(--space-3);
     }
   }
@@ -1095,12 +1197,22 @@
     .cover__img {
       transform: none !important;
     }
+    .deco-leaf {
+      animation: none;
+    }
+    .heart-photo__frame {
+      animation: none;
+      transform: none;
+    }
   }
 
   /* --- Модальное окно анкеты --- */
   .modal {
+    position: fixed;
+    inset: 0;
     width: min(92vw, 34rem);
     max-height: 90svh;
+    margin: auto;
     padding: 0;
     border: 1px solid var(--c-gold-soft);
     border-radius: var(--radius-md);
@@ -1117,6 +1229,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+    max-height: calc(90svh - 2px);
     padding: var(--space-7) var(--space-6) var(--space-6);
     overflow-y: auto;
   }
@@ -1153,9 +1266,52 @@
     gap: var(--space-3);
   }
   .guest-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-2);
     border: 0;
     padding: 0;
     margin: 0;
+  }
+  .guest-row .field {
+    min-width: 0;
+  }
+  .guest-row__child {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0.62em 0.75em;
+    border: 1px solid var(--c-gold-soft);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--c-ink-soft);
+    font-size: var(--fs-200);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .guest-row__child input {
+    accent-color: var(--c-gold);
+  }
+  .guest-row__remove {
+    grid-column: 2;
+    justify-self: end;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--c-ink-soft);
+    font: inherit;
+    font-size: var(--fs-100);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .guest-row__remove:hover {
+    color: var(--c-gold);
+  }
+  .guest-row .field__error {
+    grid-column: 1 / -1;
   }
   .field {
     display: flex;
@@ -1169,6 +1325,7 @@
     color: var(--c-ink-soft);
   }
   .field__input {
+    width: 100%;
     font: inherit;
     padding: 0.7em 0.9em;
     border: 1px solid var(--c-gold-soft);
@@ -1176,13 +1333,60 @@
     background: #fff;
     color: var(--c-ink);
   }
+  .field__input:focus {
+    border-color: var(--c-gold);
+    outline: 2px solid rgba(176, 141, 87, 0.25);
+    outline-offset: 0;
+  }
   .field__input:disabled {
     background: #f4eee3;
     cursor: not-allowed;
+  }
+  .field__error {
+    min-height: 1.2em;
+    font-size: var(--fs-100);
+    color: #8a3324;
+  }
+  .field.is-error .field__input,
+  .guest-row.is-error .field__input {
+    border-color: #8a3324;
   }
   .modal__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+  .modal__status {
+    min-height: 1.4em;
+    font-size: var(--fs-200);
+    color: var(--c-ink-soft);
+  }
+  .modal__status.is-error {
+    color: #8a3324;
+  }
+  .modal__status.is-success {
+    color: var(--c-green-700);
+  }
+  .modal.is-loading .modal__inner {
+    cursor: progress;
+  }
+
+  @media (max-width: 26rem) {
+    .modal {
+      width: min(94vw, 34rem);
+    }
+    .modal__inner {
+      padding: var(--space-7) var(--space-4) var(--space-5);
+    }
+    .guest-row {
+      grid-template-columns: 1fr;
+    }
+    .guest-row__remove {
+      grid-column: 1;
+      justify-self: start;
+    }
+    .modal__actions .btn {
+      width: 100%;
+    }
   }
 }

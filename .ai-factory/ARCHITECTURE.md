@@ -23,32 +23,50 @@ Express отдаёт как статику.
 pavel-elizabeth/
 ├── public/                      # Статика фронтенда (отдаётся Express)
 │   ├── index.html               # Лендинг с блоками 1–8
+│   ├── admin.html               # Защищённая страница таблицы RSVP
 │   ├── css/
-│   │   └── styles.css
+│   │   ├── styles.css
+│   │   └── admin.css
 │   ├── js/
 │   │   ├── main.js              # Логика страницы (календарь, плавный скролл)
-│   │   └── guest-form.js        # Модальное окно анкеты, вызовы API
+│   │   ├── rsvp-form.js         # Модальное окно анкеты, гости/дети, вызовы API
+│   │   └── admin.js             # Таблица ответов и summary админки
 │   └── images/                  # Оптимизированные изображения
 │
 ├── server/
 │   ├── index.js                 # Точка входа: создаёт app, подключает статику, слушает PORT
 │   ├── app.js                   # Сборка Express-приложения и middleware
 │   ├── routes/                  # Слой представления: определения маршрутов
-│   │   └── guests.routes.js     # /api/guests ...
+│   │   ├── admin.routes.js      # /api/admin/responses, /api/admin/summary
+│   │   ├── guests.routes.js     # /api/guests ...
+│   │   └── visits.routes.js     # /api/visits/summary
 │   ├── controllers/             # Обработка req/res, валидация входа
-│   │   └── guests.controller.js
-│   ├── services/                # Бизнес-логика (правила анкеты)
-│   │   └── guests.service.js
+│   │   ├── admin.controller.js
+│   │   ├── guests.controller.js
+│   │   └── visits.controller.js
+│   ├── services/                # Бизнес-логика (анкета, посещения, уведомления)
+│   │   ├── admin.service.js
+│   │   ├── guests.service.js
+│   │   ├── telegram-notifications.service.js
+│   │   └── visits.service.js
 │   ├── repositories/            # Доступ к данным: SQL-запросы через pg
-│   │   └── guests.repository.js
+│   │   ├── admin.repository.js
+│   │   ├── guests.repository.js
+│   │   └── visits.repository.js
 │   ├── models/                  # Структуры/DTO данных (без логики)
-│   │   └── guest.js
+│   │   ├── rsvp.js              # JSDoc-контракт, статусы и лимиты RSVP
+│   │   ├── telegram-notifications.js # Контракт и formatter RSVP-уведомлений
+│   │   └── visits.js            # Контракт агрегированного счётчика посещений
 │   ├── middleware/              # Кросс-срезы: обработка ошибок, логирование
+│   │   ├── admin-auth.js
 │   │   ├── error-handler.js
-│   │   └── logger.js
+│   │   ├── logger.js
+│   │   └── visit-counter.js
 │   └── db/
-│       ├── pool.js              # pg.Pool из DATABASE_URL
-│       └── schema.sql           # DDL таблиц
+│       ├── pool.js              # pg.Pool, query(), withTransaction(), healthCheck()
+│       └── schema.sql           # DDL таблиц rsvp_responses/rsvp_guests/site_visit_stats
+│
+├── test/                        # Тесты node:test (сервер + pure helper'ы frontend)
 │
 ├── .ai-factory/                 # Контекст AI Factory
 └── .mcp.json                    # MCP-серверы
@@ -64,7 +82,8 @@ Routes → Controllers → Services → Repositories → PostgreSQL
 
 - ✅ Поток зависимостей строго вниз: `routes → controllers → services → repositories`.
 - ✅ `models` (структуры данных) используются совместно сервисами и репозиториями.
-- ✅ `middleware` подключается маршрутами/приложением, но не вызывает сервисы напрямую.
+- ✅ `middleware` подключается приложением для кросс-срезов. Если middleware должен вызвать сервис (например, счётчик посещений), он делает это через dependency injection и не содержит SQL/бизнес-правил.
+- ✅ Админка использует тот же слой `routes → controllers → services → repositories`; `admin-auth` защищает HTML `/admin` и маршруты `/api/admin/*` до доступа к данным.
 - ❌ Пропуск слоёв: контроллер не обращается к репозиторию напрямую, минуя сервис.
 - ❌ Зависимости вверх: сервис не импортирует контроллер, репозиторий не импортирует сервис.
 
@@ -73,8 +92,10 @@ Routes → Controllers → Services → Repositories → PostgreSQL
 - **Routes** объявляют URL и HTTP-методы, делегируют в контроллеры.
 - **Controllers** разбирают и валидируют вход, вызывают один-два метода сервиса,
   форматируют ответ (JSON). Никакой бизнес-логики.
-- **Services** содержат правила анкеты (например, минимум один гость, лимиты длины),
-  оркестрируют вызовы репозитория.
+- **Services** содержат правила домена (например, минимум один гость, лимиты длины,
+  какие HTTP-запросы считаются посещениями лендинга),
+  оркестрируют вызовы репозитория и best-effort внешние интеграции вроде
+  Telegram-уведомлений.
 - **Repositories** выполняют параметризованные SQL-запросы через `pg.Pool`,
   возвращают данные в виде моделей/простых объектов.
 
@@ -87,6 +108,9 @@ Routes → Controllers → Services → Repositories → PostgreSQL
 3. **Stateless-сервисы:** сервисы не хранят состояние запроса, всё передаётся параметрами.
 4. **Безопасность БД:** только параметризованные запросы `pg` (`$1, $2, …`).
 5. **Конфигурация через окружение:** `DATABASE_URL`, `PORT`, `LOG_LEVEL` — не хардкодить.
+6. **Внешние уведомления не ломают доменную операцию:** сбой Telegram после
+   успешного сохранения RSVP логируется как безопасный side effect, но не меняет
+   HTTP-ответ гостю.
 
 ## Примеры кода
 
@@ -94,21 +118,33 @@ Routes → Controllers → Services → Repositories → PostgreSQL
 
 ```javascript
 // server/repositories/guests.repository.js
-const { pool } = require('../db/pool');
+const db = require('../db/pool');
 
-async function createRsvp({ token, attending, guests }) {
-  const result = await pool.query(
-    `INSERT INTO rsvp (token, attending, guests, updated_at)
-     VALUES ($1, $2, $3, NOW())
-     RETURNING id, token, attending, guests`,
-    [token, attending, JSON.stringify(guests)]
-  );
-  return result.rows[0];
+async function createRsvp({ attendance, contactName, guests }) {
+  return db.withTransaction(async (tx) => {
+    const response = await tx.query(
+      `INSERT INTO rsvp_responses (attendance, contact_name)
+       VALUES ($1, $2)
+       RETURNING id, token, attendance`,
+      [attendance, contactName]
+    );
+
+    const rsvp = response.rows[0];
+    for (const guest of guests) {
+      await tx.query(
+        `INSERT INTO rsvp_guests (rsvp_id, display_order, full_name, is_child)
+         VALUES ($1, $2, $3, $4)`,
+        [rsvp.id, guest.displayOrder, guest.fullName, guest.isChild]
+      );
+    }
+
+    return rsvp;
+  });
 }
 
 async function findByToken(token) {
-  const result = await pool.query(
-    `SELECT id, token, attending, guests FROM rsvp WHERE token = $1`,
+  const result = await db.query(
+    `SELECT id, token, attendance FROM rsvp_responses WHERE token = $1`,
     [token]
   );
   return result.rows[0] ?? null;
@@ -139,16 +175,14 @@ module.exports = { submitRsvp };
 ```javascript
 // server/services/guests.service.js — бизнес-правила здесь
 const repo = require('../repositories/guests.repository');
-const crypto = require('crypto');
 
-async function saveRsvp({ attending, guests }) {
+async function saveRsvp({ attendance, contactName, guests }) {
   if (!Array.isArray(guests) || guests.length === 0) {
     const err = new Error('Укажите хотя бы одного гостя');
     err.status = 400;
     throw err;
   }
-  const token = crypto.randomUUID();                    // ссылка для обновления позже
-  return repo.createRsvp({ token, attending, guests });
+  return repo.createRsvp({ attendance, contactName, guests });
 }
 
 module.exports = { saveRsvp };

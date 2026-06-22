@@ -25,11 +25,6 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <!-- Монограмма-якорь к началу -->
-  <a class="brand-mark" href="#cover" aria-label="Павел и Елизавета — в начало">
-    П<span class="brand-mark__amp">&amp;</span>Е
-  </a>
-
   <main>
     <!-- =====================================================================
          1. ОБЛОЖКА — фон photo_1, имена, стих
@@ -54,7 +49,6 @@
       </picture>
 
       <div class="cover__inner container col-center">
-        <p class="eyebrow cover__eyebrow" data-reveal>Save the date · 24.08.2025</p>
         <h1 id="cover-title" class="cover__title" data-reveal>
           Павел<span class="cover__amp">&amp;</span>Елизавета
         </h1>
@@ -75,32 +69,31 @@
     <section id="invitation" class="section section--light" aria-labelledby="invitation-title">
       <span class="deco-leaf deco-leaf--tl" aria-hidden="true"></span>
       <div class="container container--narrow col-center stack">
-        <p class="eyebrow" data-reveal>Wedding invitation</p>
         <h2 id="invitation-title" data-reveal>Дорогие родные<br />и близкие!</h2>
         <p class="lead" data-reveal>
           В нашей жизни скоро состоится важное и радостное событие&nbsp;— наша свадьба.
         </p>
-        <p data-reveal>
+        <p class="lead" data-reveal>
           Мы будем счастливы, если вы проведёте вместе с нами этот особенный&nbsp;день!
         </p>
       </div>
     </section>
 
     <!-- =====================================================================
-         3. ДАТА — «Мы ждём вас» + календарь августа (24 выделено)
+         3. ДАТА — «Мы ждём вас» + зелёная карточка-дата (наезжает на локацию)
          ===================================================================== -->
     <section id="date" class="section section--dark" aria-labelledby="date-title">
       <div class="container col-center stack">
-        <p class="eyebrow" data-reveal>Save the date</p>
         <h2 id="date-title" data-reveal>Мы ждём вас</h2>
         <p class="date-headline" data-reveal>
           <span class="date-headline__day">24</span>
-          <span class="date-headline__rest">августа&nbsp;2025</span>
-          <span class="date-headline__weekday">воскресенье</span>
+          <span class="date-headline__rest">августа&nbsp;2026</span>
+          <span class="date-headline__weekday">понедельник</span>
         </p>
 
-        <figure class="calendar" data-reveal aria-label="Календарь: 24 августа 2025 года">
-          <figcaption class="calendar__month">Август 2025</figcaption>
+        <figure class="calendar" data-reveal aria-label="Календарь: 24 августа 2026 года">
+          <span class="calendar__corner calendar__corner--bl" aria-hidden="true"></span>
+          <span class="calendar__corner calendar__corner--tr" aria-hidden="true"></span>
           <table class="calendar__table">
             <thead>
               <tr>
@@ -119,19 +112,39 @@
                 <td class="is-empty" aria-hidden="true"></td>
                 <td class="is-empty" aria-hidden="true"></td>
                 <td class="is-empty" aria-hidden="true"></td>
-                <td>1</td><td>2</td><td>3</td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td>1</td><td>2</td>
               </tr>
-              <tr><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
-              <tr><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td></tr>
+              <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+              <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+              <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
               <tr>
-                <td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td>
                 <td>
                   <span class="calendar__day-marked" aria-current="date">
-                    24<span class="calendar__heart" aria-hidden="true">♥</span>
+                    <svg
+                      class="calendar__heart-bg"
+                      viewBox="0 0 32 29"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M16 27.2C16 27.2 2.2 18.6 2.2 9.4C2.2 5.1 5.6 1.8 9.4 1.8C12.2 1.8 14.7 3.7 16 6.2C17.3 3.7 19.8 1.8 22.6 1.8C26.4 1.8 29.8 5.1 29.8 9.4C29.8 18.6 16 27.2 16 27.2Z"
+                      />
+                    </svg>
+                    <span class="calendar__day-num">24</span>
                   </span>
                 </td>
+                <td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td>
               </tr>
-              <tr><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr>
+              <tr>
+                <td>31</td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+                <td class="is-empty" aria-hidden="true"></td>
+              </tr>
             </tbody>
           </table>
         </figure>
@@ -141,47 +154,42 @@
     <!-- =====================================================================
          4. ЛОКАЦИЯ — фото купола + карта/адрес
          ===================================================================== -->
-    <section id="location" class="section section--cream" aria-labelledby="location-title">
-      <span class="vtext location__vtext" aria-hidden="true">Luxury&nbsp;forest · 24.08</span>
-      <div class="container container--wide location__grid">
-        <picture class="location__media" data-reveal>
-          <source
-            type="image/webp"
-            srcset="/images/photo-place-480.webp 480w, /images/photo-place-768.webp 768w, /images/photo-place-1280.webp 1280w"
-            sizes="(min-width: 56rem) 50vw, 100vw"
-          />
-          <img
-            src="/images/photo-place-1280.jpg"
-            srcset="/images/photo-place-480.jpg 480w, /images/photo-place-768.jpg 768w, /images/photo-place-1280.jpg 1280w"
-            sizes="(min-width: 56rem) 50vw, 100vw"
-            alt="Геокупол «Luxury forest» среди леса"
-            loading="lazy"
-            width="1280"
-            height="853"
-          />
-        </picture>
+    <section
+      id="location"
+      class="section section--location section--darker"
+      aria-labelledby="location-title"
+    >
+      <picture class="location__media">
+        <source
+          type="image/webp"
+          srcset="/images/photo-place-480.webp 480w, /images/photo-place-768.webp 768w, /images/photo-place-1280.webp 1280w"
+          sizes="100vw"
+        />
+        <img
+          class="location__img"
+          src="/images/photo-place-1280.jpg"
+          srcset="/images/photo-place-480.jpg 480w, /images/photo-place-768.jpg 768w, /images/photo-place-1280.jpg 1280w"
+          sizes="100vw"
+          alt="Геокупол «Luxury forest» среди леса"
+          loading="lazy"
+          width="1280"
+          height="853"
+        />
+      </picture>
 
-        <div class="location__info stack" data-reveal>
-          <p class="eyebrow">Локация</p>
-          <h2 id="location-title">Геокупол<br />«Luxury&nbsp;forest»</h2>
-          <p class="location__address">
-            Место проведения торжества&nbsp;— геокупол «Luxury&nbsp;forest».
-            <br />
-            <!-- TODO: заменить на финальный точный адрес, когда будет подтверждён -->
-            <span class="location__address-note">Точный адрес уточняется.</span>
-          </p>
-          <!-- TODO: при наличии точного адреса заменить поисковый запрос на прямую
-               ссылку с координатами/пином (Яндекс/Google Maps) -->
-          <a
-            class="btn btn--outline"
-            href="https://yandex.ru/maps/?text=%D0%B3%D0%B5%D0%BE%D0%BA%D1%83%D0%BF%D0%BE%D0%BB%20Luxury%20forest"
-            target="_blank"
-            rel="noopener"
-            data-map-link
-          >
-            Открыть на карте
-          </a>
-        </div>
+      <div class="location__inner container col-center stack" data-reveal>
+        <h2 id="location-title" class="location__title">Геокупол<br />«Luxury&nbsp;forest»</h2>
+        <!-- TODO: при наличии точного адреса заменить поисковый запрос на прямую
+             ссылку с координатами/пином (Яндекс/Google Maps) -->
+        <a
+          class="btn btn--solid"
+          href="https://yandex.ru/maps/?text=%D0%B3%D0%B5%D0%BE%D0%BA%D1%83%D0%BF%D0%BE%D0%BB%20Luxury%20forest"
+          target="_blank"
+          rel="noopener"
+          data-map-link
+        >
+          Открыть на карте
+        </a>
       </div>
     </section>
 
@@ -189,29 +197,25 @@
          5. ТАЙМИНГ — расписание дня (значения финальные)
          ===================================================================== -->
     <section id="timing" class="section section--dark" aria-labelledby="timing-title">
+      <span class="deco-art deco-art--hearts deco-art--timing" aria-hidden="true"></span>
       <div class="container container--narrow col-center stack">
-        <p class="eyebrow" data-reveal>Wedding program</p>
         <h2 id="timing-title" data-reveal>Тайминг дня</h2>
 
         <ol class="timeline" data-reveal>
           <li class="timeline__item">
             <span class="timeline__time">13:00</span>
-            <span class="timeline__dot" aria-hidden="true"></span>
             <span class="timeline__label">Сбор гостей</span>
           </li>
           <li class="timeline__item">
             <span class="timeline__time">13:30</span>
-            <span class="timeline__dot" aria-hidden="true"></span>
             <span class="timeline__label">Венчание</span>
           </li>
           <li class="timeline__item">
             <span class="timeline__time">16:00</span>
-            <span class="timeline__dot" aria-hidden="true"></span>
             <span class="timeline__label">Банкет</span>
           </li>
           <li class="timeline__item">
             <span class="timeline__time">22:00</span>
-            <span class="timeline__dot" aria-hidden="true"></span>
             <span class="timeline__label">Завершение вечера</span>
           </li>
         </ol>
@@ -242,9 +246,9 @@
          6. КОНТАКТЫ — ведущий Даниил
          ===================================================================== -->
     <section id="contacts" class="section section--light" aria-labelledby="contacts-title">
+      <span class="deco-art deco-art--flower deco-art--contacts" aria-hidden="true"></span>
       <div class="container container--narrow col-center stack">
-        <p class="eyebrow" data-reveal>Контакты</p>
-        <h2 id="contacts-title" data-reveal>Поздравления</h2>
+        <h2 id="contacts-title" data-reveal>Контакты</h2>
         <p class="lead" data-reveal>
           Если вы хотите поздравить нас на торжестве&nbsp;— чему мы будем очень рады,&nbsp;—
           свяжитесь с нашим ведущим, чтобы он включил вас в программу.
@@ -286,11 +290,9 @@
     <!-- =====================================================================
          7. ДЕТАЛИ — Telegram-группа
          ===================================================================== -->
-    <section id="details" class="section section--cream" aria-labelledby="details-title">
+    <section id="details" class="section section--cream" aria-label="Общие фото и видео">
       <span class="deco-leaf deco-leaf--br" aria-hidden="true"></span>
       <div class="container container--narrow col-center stack">
-        <p class="eyebrow" data-reveal>Детали</p>
-        <h2 id="details-title" data-reveal>Общие фото и видео</h2>
         <p class="lead" data-reveal>
           Чтобы сохранить приятные моменты с нашего праздника, мы создали группу,
           куда позже можно будет отправить фото и видео, а также для дополнительной
@@ -306,32 +308,11 @@
       </div>
     </section>
 
-    <!-- Фото-разделитель перед блоком «Анкета» (photo_4) -->
-    <div class="photo-divider" role="img" aria-label="Павел и Елизавета">
-      <picture>
-        <source
-          type="image/webp"
-          srcset="/images/photo-4-480.webp 480w, /images/photo-4-768.webp 768w, /images/photo-4-1280.webp 1280w"
-          sizes="100vw"
-        />
-        <img
-          src="/images/photo-4-1280.jpg"
-          srcset="/images/photo-4-480.jpg 480w, /images/photo-4-768.jpg 768w, /images/photo-4-1280.jpg 1280w"
-          sizes="100vw"
-          alt=""
-          loading="lazy"
-          width="1280"
-          height="1920"
-        />
-      </picture>
-    </div>
-
     <!-- =====================================================================
          8. АНКЕТА ГОСТЯ — приглашение к RSVP (модалка открывается позже, без логики)
          ===================================================================== -->
     <section id="rsvp" class="section section--darker" aria-labelledby="rsvp-title">
       <div class="container container--narrow col-center stack">
-        <p class="eyebrow" data-reveal>Анкета гостя</p>
         <h2 id="rsvp-title" data-reveal>Подтвердите присутствие</h2>
         <p class="lead" data-reveal>
           Пожалуйста, подтвердите своё присутствие до
@@ -341,46 +322,93 @@
         <button class="btn btn--solid" type="button" data-open-rsvp data-reveal>
           Заполнить анкету
         </button>
+
+        <!-- photo_4 в рамке-сердце с рваным, нарисованным от руки краем -->
+        <div class="heart-photo__frame" role="img" aria-label="Павел и Елизавета">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/images/photo-4-480.webp 480w, /images/photo-4-768.webp 768w, /images/photo-4-1280.webp 1280w"
+              sizes="(max-width: 480px) 74vw, 340px"
+            />
+            <img
+              src="/images/photo-4-1280.jpg"
+              srcset="/images/photo-4-480.jpg 480w, /images/photo-4-768.jpg 768w, /images/photo-4-1280.jpg 1280w"
+              sizes="(max-width: 480px) 74vw, 340px"
+              alt=""
+              loading="lazy"
+              width="1280"
+              height="1920"
+            />
+          </picture>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p class="site-footer__mark">П<span>&amp;</span>Е</p>
-    <p class="site-footer__date">24 августа 2025</p>
-  </footer>
-
   <!-- =======================================================================
-       Модальное окно анкеты — каркас без логики (поведение в следующей вехе).
+       Модальное окно анкеты гостя.
        ======================================================================= -->
   <dialog id="rsvp-modal" class="modal" aria-labelledby="rsvp-modal-title">
-    <form method="dialog" class="modal__inner" data-rsvp-form>
-      <button class="modal__close" type="submit" value="close" aria-label="Закрыть">×</button>
+    <form class="modal__inner" data-rsvp-form novalidate>
+      <button class="modal__close" type="button" aria-label="Закрыть" data-close-rsvp>×</button>
       <h2 id="rsvp-modal-title" class="modal__title">Анкета гостя</h2>
-      <p class="modal__hint">Укажите фамилию и имя каждого гостя, включая детей.</p>
+      <p class="modal__hint">
+        Добавьте всех гостей, включая детей, и оставьте телефон для связи.
+      </p>
+
+      <label class="field">
+        <span class="field__label">Телефон для связи</span>
+        <input
+          class="field__input"
+          type="tel"
+          name="contactPhone"
+          autocomplete="tel"
+          maxlength="32"
+          data-error-for="contactPhone"
+        />
+        <span class="field__error" id="rsvp-contact-phone-error" data-field-error="contactPhone"></span>
+      </label>
 
       <div class="modal__guests" data-guest-list>
-        <fieldset class="guest-row">
+        <fieldset class="guest-row" data-guest-row>
           <legend class="visually-hidden">Гость 1</legend>
           <label class="field">
             <span class="field__label">Фамилия и имя</span>
-            <input class="field__input" type="text" name="guest" autocomplete="off" disabled />
+            <input
+              class="field__input"
+              type="text"
+              name="guestFullName"
+              autocomplete="name"
+              maxlength="120"
+              data-guest-name
+            />
           </label>
+          <label class="guest-row__child">
+            <input type="checkbox" name="guestIsChild" data-guest-child />
+            <span>Ребёнок</span>
+          </label>
+          <button class="guest-row__remove" type="button" data-remove-guest hidden>
+            Удалить
+          </button>
+          <span class="field__error" data-guest-error></span>
         </fieldset>
       </div>
 
       <div class="modal__actions">
-        <button class="btn btn--outline" type="button" data-add-guest disabled>
+        <button class="btn btn--outline" type="button" data-add-guest>
           + Добавить гостя
         </button>
-        <button class="btn btn--solid" type="button" data-submit-rsvp disabled>
+        <button class="btn btn--solid" type="submit" data-submit-rsvp>
           Отправить
         </button>
       </div>
-      <p class="modal__note">Форму можно будет заполнить позже — функциональность в разработке.</p>
+      <p class="modal__status" aria-live="polite" data-rsvp-status></p>
+      <p class="modal__note">Данные можно будет обновить позже.</p>
     </form>
   </dialog>
 
   <script src="/js/main.js" defer></script>
+  <script src="/js/rsvp-form.js" defer></script>
 </body>
 </html>
